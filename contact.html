@@ -1045,6 +1045,54 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
 .cip-logo{background:#0B0E16;color:#fff}.cip-logo b{color:#fff !important}.cip-logo.onay{background:#0B0E16}
 @media (max-width:640px){.cip{height:54px;padding-right:16px}.cip svg{width:18px;height:18px;padding:9px}.cip b{font-size:13.5px}.cip-ok{left:30px;top:4px}.cip img{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.cip{transition:none}}
+
+/* 17 Ara: sahnedeki örnek akış (taslak → onay → kayıt), yer tutucunun yerine */
+.akis5{background:rgba(8,14,24,.62);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;color:#fff;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ak-ust{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px}
+.ak-et{color:#7fe3ff}
+.ak-mesaj{font-size:13.5px;line-height:1.5;margin:0 0 12px;color:rgba(255,255,255,.92);border-left:2px solid rgba(127,227,255,.5);padding-left:10px}
+.ak-adim{display:flex;gap:6px;flex-wrap:wrap}
+.ak-a{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.1);animation:akAdim 9s infinite}
+.ak-a i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ak-a.a2{animation-delay:3s}.ak-a.a3{animation-delay:6s}
+@keyframes akAdim{0%,4%{background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.1)}
+  8%,30%{background:rgba(127,227,255,.16);color:#fff;border-color:rgba(127,227,255,.6)}36%,100%{background:rgba(255,255,255,.07);color:rgba(255,255,255,.62);border-color:rgba(255,255,255,.14)}}
+.ak-a.a3{animation-name:akSon}
+@keyframes akSon{0%,4%{background:rgba(255,255,255,.07);color:rgba(255,255,255,.5)}8%,30%{background:rgba(80,220,140,.2);color:#fff;border-color:rgba(80,220,140,.7)}36%,100%{background:rgba(255,255,255,.07);color:rgba(255,255,255,.62)}}
+@media (max-width:760px){.ak-mesaj{font-size:12.5px}.ak-a{font-size:11px;padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){.ak-a{animation:none;color:#fff}}
+
+/* 17 Ara: bento geçici görselleri (yayın nabzı + yol haritası) */
+.gorsel5{margin-top:22px;border-radius:16px;padding:16px 18px;background:#0b1220;color:#fff;min-height:190px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.g5-ust{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:12px}
+.g5-ust em{font-style:normal;color:#7fe3ff}
+.gorsel5 ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gnabiz li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;font-size:13px}
+.gn-ad{color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gn-dalga{display:flex;align-items:center;gap:2px;height:18px}
+.gn-dalga b{display:block;width:3px;height:100%;border-radius:2px;background:linear-gradient(#7fe3ff,#3a7bd5);transform-origin:center;animation:gnD 1.1s ease-in-out infinite}
+.gn-dalga b:nth-child(3n){animation-duration:.8s}.gn-dalga b:nth-child(4n+1){animation-duration:1.4s}.gn-dalga b:nth-child(5n+2){animation-duration:.95s}
+.gn-dalga b:nth-child(2n){animation-delay:calc(var(--g) * -.13s - .2s)}.gn-dalga b:nth-child(2n+1){animation-delay:calc(var(--g) * -.21s)}
+@keyframes gnD{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.gn-durum{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#8ff0b5}
+.gn-durum i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:gnN 1.8s infinite}
+@keyframes gnN{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.gyol{background:#17120a}
+.gy-baslik,.gyol li{display:grid;grid-template-columns:1.3fr 2fr;gap:12px;align-items:center}
+.gy-baslik{grid-template-columns:1.3fr repeat(4,1fr);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:10px}
+.gy-baslik span:first-child{grid-column:2}
+.gyol li{font-size:13px}.gy-ad{color:rgba(255,255,255,.88)}
+.gy-iz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.gy-iz i{height:8px;border-radius:99px;background:rgba(255,255,255,.1)}
+.gy-iz i.tam{background:#d9a441}
+.gy-iz i.simdi{background:linear-gradient(90deg,#d9a441 0%,#ffd98a 50%,#d9a441 100%);background-size:200% 100%;animation:gyA 2.2s linear infinite}
+@keyframes gyA{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.gn-dalga b,.gn-durum i,.gy-iz i.simdi{animation:none}}
+/* 17 Ara: bento kutu videoları */
+.kutu-video{margin-top:22px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#eee8df}
+.kutu-video video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <style>.dil{display:flex;align-items:center;gap:6px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;order:99;margin-left:18px;white-space:nowrap}.menu-d{order:100}#menu a{white-space:nowrap}@media (max-width:980px){.dil{margin-left:auto;margin-right:14px}}.gtablo th,.gtablo td,.tablo th,.tablo td{overflow-wrap:anywhere;hyphens:auto}@media (max-width:700px){table.gtablo,table.tablo{display:block;overflow-x:auto;max-width:100%}}.dil b{color:inherit}.dil a{color:inherit;opacity:.55;text-decoration:none}.dil a:hover,.dil a:focus-visible{opacity:1;text-decoration:underline}.dil i{opacity:.35;font-style:normal}</style>
 </head>
@@ -1525,16 +1573,30 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
     });
     Object.keys(IDF).forEach(function(k){ IDF[k] = Math.log(1 + TAB.length / IDF[k]); });
     function ara(soru){
-      var kel = nrm(soru).split(' ').filter(function(w){ return w.length > 2 && B.dur.indexOf(w) < 0; }).map(KOK), en = null, ep = 0;
-      TAB.forEach(function(t){ var p = 0; kel.forEach(function(k){ if (t.tk[k]) p += IDF[k] * (t.bt.indexOf(k) >= 0 ? 1.6 : 1); }); if (p > ep) { ep = p; en = t; } });
-      return ep >= 2.2 ? en.x : null;
+      var kel = nrm(soru).split(' ').filter(function(w){ return w.length > 2 && B.dur.indexOf(w) < 0; }).map(KOK), en = null, ep = 0, eb = 0;
+      TAB.forEach(function(t){ var p = 0, b = 0; kel.forEach(function(k){ if (t.tk[k]) { p += IDF[k] * (t.bt.indexOf(k) >= 0 ? 1.6 : 1); b++; } }); if (p > ep) { ep = p; en = t; eb = b; } });
+      return (ep >= 3 && eb >= 2) ? en.x : null;     // 17 Ara: tek kelimeyle ("bilgi") alakasız karta atlamasın
+    }
+    /* 17 Ara 01:15 Aşkın "akıllı yap şu botu": önce NİYET (ne soruyor) ve SEKTÖR (kim soruyor) anlaşılır, sonra cevap kurulur.
+       Sektör bir kez söylenince akılda kalır; sonraki "ajan", "ne yaparsınız" soruları o sektöre göre cevaplanır. */
+    var sonSek = null;
+    function bul(nm, k){ var p = 0; (k || []).forEach(function(w){ var x = nrm(w); if (x.trim() && nm.indexOf(' ' + x.replace(/^ /, '')) >= 0) p += 3 + Math.min(3, x.split(' ').length - 1); }); return p; }
+    function sektorBul(nm){ var en = null, ep = 0; (B.sektor || []).forEach(function(s){ var p = bul(nm, s.k); if (p > ep) { ep = p; en = s; } }); return en; }
+    function niyetBul(nm){ var en = null, ep = 0; (B.niyet || []).forEach(function(n){ var p = bul(nm, n.k); if (p > ep) { ep = p; en = n; } }); return en ? { n: en, p: ep } : null; }
+    function bag(el, u, metin){ if (!u) return; var l = document.createElement('a'); l.href = u; l.className = 'am-bag'; l.textContent = metin + ' →'; el.appendChild(l); }
+    function cip(etiket, fn){ var b = document.createElement('button'); b.type = 'button'; b.textContent = etiket; b.addEventListener('click', fn); cipK.appendChild(b); }
+    function sektorCip(){
+      cipK.innerHTML = '';
+      (B.sektor || []).forEach(function(s){ cip(s.ad, function(){ sektorSoyle(s, s.ad); }); });
+      cip(B.ek.baska, function(){ mesaj('sen', kac(B.ek.baska)); cipK.innerHTML = ''; yaz(B.ek.baska_a, null, function(el){ bag(el, B.iletisim, B.cta); cipler(); }, true); });
+    }
+    function sektorSoyle(s, metin, ajanMi){
+      sonSek = s; mesaj('sen', kac(metin)); cipK.innerHTML = '';
+      yaz(s.a, null, function(el){ bag(el, B.cozum_u, B.ayrinti + B.sayfa_ad.cozumler + ' · ' + s.ad); cipler(); }, true);
     }
     function cipler(){
       cipK.innerHTML = '';
-      B.cip.filter(function(n){ return !sorulan[n]; }).slice(0, 3).forEach(function(n){
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = B.sorular[n].q;
-        b.addEventListener('click', function(){ sor(n); }); cipK.appendChild(b);
-      });
+      B.cip.filter(function(n){ return !sorulan[n]; }).slice(0, 3).forEach(function(n){ cip(B.sorular[n].q, function(){ sor(n); }); });
     }
     function sor(n, metin){
       sorulan[n] = 1; mesaj('sen', kac(metin || B.sorular[n].q)); cipK.innerHTML = '';
@@ -1542,26 +1604,68 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
     }
     function yedek(metin){
       mesaj('sen', kac(metin)); cipK.innerHTML = '';
-      yaz(B.yedek, 99, function(el){ var l = document.createElement('a'); l.href = B.iletisim; l.className = 'am-bag'; l.textContent = B.cta + ' →'; el.appendChild(l); cipler(); });
+      yaz(B.ek.yedek2, null, function(el){ bag(el, B.iletisim, B.cta); sektorCip(); }, true);
+    }
+    /* 17 Ara 03:45 Aşkın "orası bizim vitrinimiz, gerçek akıllı ajan koy" + "ekran kartıyla başla": soru önce GERÇEK beyne gider
+       (panel.aurasonicofficial.com/core/sor → VPS2 kapı → bilgisayarın ekran kartındaki model, yalnız site bilgisiyle cevaplar).
+       Beyne ulaşılamazsa ya da 25 sn'de cevap gelmezse aşağıdaki kural tabanlı beyin devreye girer; ziyaretçi boş ekran görmez. */
+    var gecmis = [];
+    function beyinSor(m){
+      if (!B.beyin || !window.fetch) return yerel(m);
+      var sen = mesaj('sen', kac(m)); cipK.innerHTML = '';
+      var d = mesaj('core dusun', '<span></span><span></span><span></span>'), id = ++yaziId; CORE.konus = .25;
+      var ac = window.AbortController ? new AbortController() : null, zt = setTimeout(function(){ if (ac) ac.abort(); }, 25000);
+      fetch(B.beyin, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ soru: m, dil: B.dil, gecmis: gecmis.slice(-8) }), signal: ac ? ac.signal : undefined })
+        .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(v){
+          clearTimeout(zt); d.remove(); if (id !== yaziId) return;
+          if (!v || !v.cevap) throw new Error('bos');
+          gecmis.push({ r: 'sen', m: m }, { r: 'core', m: v.cevap });
+          yaz2(++yaziId, v.cevap, null, function(el){ if (/görüşme|teklif|iletişim|conversation|call|meeting|contact/i.test(v.cevap)) bag(el, B.iletisim, B.cta); cipler(); }, true);
+        })
+        .catch(function(){ clearTimeout(zt); d.remove(); if (id !== yaziId) return; sen.remove(); yerel(m); });
     }
     form.addEventListener('submit', function(e){
       e.preventDefault(); var m = inp.value.trim(); if (!m) return; inp.value = '';
-      var nm = ' ' + nrm(m) + ' ', en = -1, ep = 0;
+      beyinSor(m);
+    });
+    function yerel(m){
+      var nm = ' ' + nrm(m) + ' ', en = -1, ep = 0, kp = 0;
       B.sorular.forEach(function(s, k){
-        var p = 0;
-        (s.k || []).forEach(function(w){ if (nm.indexOf(nrm(w)) >= 0) p += 3; });
+        var p = 0, q = bul(nm, s.k);
         nrm(s.q).split(' ').forEach(function(w){ if (w.length > 3 && B.dur.indexOf(w) < 0 && nm.indexOf(' ' + w) >= 0) p += 1; });
-        if (p > ep) { ep = p; en = k; }
+        if (q + p > ep) { ep = q + p; en = k; kp = q; }
       });
-      if (ep >= 3) { sor(en, m); return; }
-      var bul = ara(m);
-      if (bul) {
+      var sek = sektorBul(nm), ny = niyetBul(nm);
+      if (sek) sonSek = sek;
+      // 1) Sık sorulan sorunun anahtarı açıkça geçiyorsa (fiyat, süre, veri, KVKK…) o cevap en doğrusudur.
+      if (kp >= 3 && !(ny && ny.p > kp)) { sor(en, m); return; }
+      // 2) Ajan / rol sorusu: paket cevabı + sektör biliniyorsa o sektörün rolleri.
+      if (ny && ny.n.ad === 'ajan') {
         mesaj('sen', kac(m)); cipK.innerHTML = '';
-        yaz(bul.m, null, function(el){ var l = document.createElement('a'); l.href = bul.u; l.className = 'am-bag'; l.textContent = B.ayrinti + bul.s + ' · ' + bul.b + ' →'; el.appendChild(l); cipler(); }, true);
+        yaz(ny.n.a + (sonSek ? ' ' + sonSek.rol : ''), null, function(el){ bag(el, ny.n.u, B.ayrinti + B.sayfa_ad.paketler); if (sonSek) cipler(); else sektorCip(); }, true);
         return;
       }
-      if (ep >= 2) sor(en, m); else yedek(m);
-    });
+      // 3) Sektör geçiyorsa (ör. "mimari şirketlere ne sunuyorsunuz") o sektörün sorun → çözüm → ölçü cevabı.
+      if (sek && (!ny || ['genel', 'selam', 'surec', 'kanit'].indexOf(ny.n.ad) >= 0 || ny.p <= 3)) { sektorSoyle(sek, m); return; }
+      // 4) Diğer niyetler (ne yapıyorsunuz, paket, radyo, ekip, kanıt, süreç, görüşme, selam, teşekkür).
+      if (ny) {
+        mesaj('sen', kac(m)); cipK.innerHTML = '';
+        yaz(ny.n.a, null, function(el){
+          if (ny.n.u) bag(el, ny.n.u, ny.n.ad === 'gorusme' || ny.n.ad === 'tesekkur' ? B.cta : B.ayrinti + (B.sayfa_ad[ny.n.link] || ''));
+          if (ny.n.cip === 'sektor' && !sonSek) sektorCip(); else cipler();
+        }, true);
+        return;
+      }
+      if (ep >= 3) { sor(en, m); return; }
+      var t = ara(m);
+      if (t) {
+        mesaj('sen', kac(m)); cipK.innerHTML = '';
+        yaz(t.m, null, function(el){ bag(el, t.u, B.ayrinti + t.s + ' · ' + t.b); cipler(); }, true);
+        return;
+      }
+      yedek(m);
+    }
     sesD.addEventListener('click', function(){ sesAcik = !sesAcik; sesD.setAttribute('aria-pressed', sesAcik ? 'true' : 'false'); if (!sesAcik) { if (calan) calan.pause(); if (TTS) TTS.cancel(); CORE.konus = 0; } });
     pan.querySelector('.ajan-kapat').addEventListener('click', function(){ kutu.classList.remove('ajan-acik'); pan.hidden = true; if (calan) calan.pause(); if (TTS) TTS.cancel(); yaziId++; CORE.konus = 0; });
     CORE.ac = function(){
