@@ -1826,6 +1826,7 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
     pan.querySelector('.ajan-kapat').addEventListener('click', function(){ kutu.classList.remove('ajan-acik'); pan.hidden = true; if (calan) calan.pause(); if (TTS) TTS.cancel(); yaziId++; CORE.konus = 0; });
     CORE.ac = function(){
       if (kutu.classList.contains('ajan-acik')) return;
+      if (CORE.tik) CORE.tik('goz');
       kutu.classList.add('ajan-acik'); pan.hidden = false;
       if (!acildi) { acildi = true; yaz(B.selam, 0, cipler); }
       setTimeout(function(){ if (!MOBIL()) inp.focus({ preventScroll: true }); }, 400);
@@ -1998,6 +1999,37 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
     document.addEventListener('click', function(e){ if (!a.contains(e.target)) { a.classList.remove('acik'); d.setAttribute('aria-expanded', 'false'); } });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { a.classList.remove('acik'); d.setAttribute('aria-expanded', 'false'); } });
   });
+
+  /* 9) Dokunuş sesleri (Aşkın 17 Ara 04:29 "göze dokununca, diğer yerlere klik sesleri gibi efekt"): dosya yok, Web Audio ile
+     üretilir; yalnız kullanıcı tıklayınca çalar, çok kısık. Göz: yumuşak yükselen çan; bağlantı/düğme: kısa tık. */
+  (function(){
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, son = 0;
+    function hazir(){ if (!AC) return null; if (!ctx) { try { ctx = new AC(); } catch (e) { return null; } } if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+    function tik(tur){
+      var c = hazir(); if (!c) return; var t = c.currentTime, simdi = performance.now();
+      if (simdi - son < 60) return; son = simdi;
+      var g = c.createGain(); g.connect(c.destination);
+      if (tur === 'goz') {
+        [[520, 880, .07], [780, 1320, .035]].forEach(function(f){
+          var o = c.createOscillator(), og = c.createGain(); o.type = 'sine';
+          o.frequency.setValueAtTime(f[0], t); o.frequency.exponentialRampToValueAtTime(f[1], t + .16);
+          og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(f[2], t + .02); og.gain.exponentialRampToValueAtTime(.0001, t + .42);
+          o.connect(og); og.connect(g); o.start(t); o.stop(t + .45);
+        });
+      } else {
+        var o = c.createOscillator(), og = c.createGain(); o.type = 'triangle';
+        o.frequency.setValueAtTime(1900, t); o.frequency.exponentialRampToValueAtTime(900, t + .03);
+        og.gain.setValueAtTime(.05, t); og.gain.exponentialRampToValueAtTime(.0001, t + .05);
+        o.connect(og); og.connect(g); o.start(t); o.stop(t + .06);
+      }
+    }
+    CORE.tik = tik;
+    document.addEventListener('pointerdown', function(e){
+      if (e.button > 0) return;
+      var h = e.target.closest && e.target.closest('a, button, summary, [role="button"], input[type="submit"], .acilir-d');
+      if (h && h.id !== 'ajan-ipucu') tik('tik');
+    }, true);
+  })();
 })();
 
 </script></body></html>
