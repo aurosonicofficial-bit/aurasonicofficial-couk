@@ -1499,10 +1499,16 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
       .replace(/[çc]/g, 'c').replace(/[ğg]/g, 'g').replace(/[ıi̇i]/g, 'i').replace(/[öo]/g, 'o').replace(/[şs]/g, 's').replace(/[üu]/g, 'u').replace(/[âa]/g, 'a').replace(/[^a-z0-9 ]/g, ' '); }
     function mesaj(sinif, html){ var d = document.createElement('div'); d.className = 'am ' + sinif; d.innerHTML = html || ''; akis.appendChild(d); akis.scrollTop = akis.scrollHeight; return d; }
     function kac(s){ return s.replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    function sesCal(no){
+    /* 17 Ara 2026 Aşkın "sistem sesini herkes bilir, acemi yapar": tarayıcı sesi YOK. Sabit cevaplar önceden kaydedilmiş
+       (radyo sesi, ses2/<dil>_<anahtar>.mp3; anahtar = metnin FNV-1a özeti, derlemede B.sesk listesi). Kaydı olmayan cevap
+       (süper zekâ beyninden gelen) için ses ekran kartında üretilir (B.ses_canli); gelmezse cevap sessiz yazılır. */
+    function sesKey(s){ var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+    var SESK = {}; (B.sesk || []).forEach(function(k){ SESK[k] = 1; });
+    function sesUrl(metin){ var k = sesKey(metin); return SESK[k] ? B.ses2 + B.dil + '_' + k + '.mp3' : null; }
+    function sesCal(src){
       if (calan) { calan.pause(); calan = null; }
-      if (!sesAcik || no == null) return null;
-      var a = new Audio(B.ses + B.dil + '_' + ('0' + no).slice(-2) + '.mp3'); a.preload = 'auto';
+      if (!sesAcik || !src) return null;
+      var a = new Audio(src); a.preload = 'auto';
       try {
         if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); an = actx.createAnalyser(); an.fftSize = 512; an.connect(actx.destination); }
         if (actx.state === 'suspended') actx.resume();
@@ -1516,15 +1522,25 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
       else if (calan && !calan.paused) CORE.konus = .5 + .5 * Math.sin(performance.now() / 90);
       requestAnimationFrame(olc);
     })();
-    var TTS = window.speechSynthesis, sesSec = null;
-    function sesBul(){ if (!TTS) return null; var v = TTS.getVoices(), dl = B.dil === 'tr' ? 'tr' : 'en-GB';
-      var ad = B.dil === 'tr' ? /Ahmet|Tolga|Emel|Natural|Online/i : /Ryan|George|Thomas|Natural|Online/i;
-      return v.filter(function(x){ return x.lang.indexOf(dl) === 0 && ad.test(x.name); })[0] || v.filter(function(x){ return x.lang.indexOf(dl) === 0; })[0] || null; }
-    if (TTS) { sesSec = sesBul(); TTS.onvoiceschanged = function(){ sesSec = sesBul(); }; }
-    function konus(metin){
-      if (!sesAcik || !TTS || !sesSec) return null;
-      TTS.cancel(); var u = new SpeechSynthesisUtterance(metin); u.voice = sesSec; u.lang = sesSec.lang; u.rate = 1.03; u.pitch = .95;
-      u.onboundary = function(){ CORE.konus = 1; }; u.onend = function(){ CORE.konus = 0; }; TTS.speak(u); return u;
+    function canliSes(id, metin){
+      if (!sesAcik || !B.ses_canli || !window.fetch) return;
+      var cs = (metin.match(/[^.!?…]+[.!?…]*/g) || []).map(function(c){ return c.trim(); }).filter(function(c){ return c.length > 1; }).slice(0, 6), sira = [], caliyor = false;
+      function iste(n){
+        if (n >= cs.length || id !== yaziId) return;
+        fetch(B.ses_canli, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ metin: cs[n], dil: B.dil }) })
+          .then(function(r){ if (!r.ok) throw new Error(r.status); return r.blob(); })
+          .then(function(b){ sira[n] = b.size ? URL.createObjectURL(b) : ''; cal(); iste(n + 1); })
+          .catch(function(){ cs.length = n; });
+      }
+      var siradaki = 0;
+      function cal(){
+        if (caliyor || id !== yaziId || !sesAcik || sira[siradaki] === undefined) return;
+        var src = sira[siradaki++]; if (!src) return cal();
+        var a = sesCal(src); if (!a) return; caliyor = true;
+        a.addEventListener('ended', function(){ caliyor = false; CORE.konus = 0; cal(); });
+        a.play().catch(function(){ caliyor = false; });
+      }
+      iste(0);
     }
     function dusun(sonra){
       var d = mesaj('core dusun', '<span></span><span></span><span></span>'), id = yaziId;
@@ -1534,9 +1550,8 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
       var id = ++yaziId; dusun(function(){ yaz2(id, metin, no, sonra, tts); });
     }
     function yaz2(id, metin, no, sonra, tts){
-      var el = mesaj('core', ''), i = 0, hiz = 42, a = tts ? null : sesCal(no), t0 = performance.now();
-      if (tts) { if (calan) { calan.pause(); calan = null; } if (konus(metin)) hiz = B.dil === 'tr' ? 15 : 16; }
-      else if (a) a.addEventListener('error', function(){ if (calan === a) { calan = null; konus(metin); } });
+      var el = mesaj('core', ''), i = 0, hiz = 42, a = sesCal(sesUrl(metin)), t0 = performance.now();
+      if (!a) { if (calan) { calan.pause(); calan = null; } hiz = B.dil === 'tr' ? 15 : 16; canliSes(id, metin); }
       var imle = document.createElement('i'); imle.className = 'imlec';
       function ad(){
         if (id !== yaziId) return;
@@ -1652,8 +1667,8 @@ h1.kelimeli .kel{padding:.16em .04em .2em;margin:-.16em -.04em -.2em}
       }
       yedek(m);
     }
-    sesD.addEventListener('click', function(){ sesAcik = !sesAcik; sesD.setAttribute('aria-pressed', sesAcik ? 'true' : 'false'); if (!sesAcik) { if (calan) calan.pause(); if (TTS) TTS.cancel(); CORE.konus = 0; } });
-    pan.querySelector('.ajan-kapat').addEventListener('click', function(){ kutu.classList.remove('ajan-acik'); pan.hidden = true; if (calan) calan.pause(); if (TTS) TTS.cancel(); yaziId++; CORE.konus = 0; });
+    sesD.addEventListener('click', function(){ sesAcik = !sesAcik; sesD.setAttribute('aria-pressed', sesAcik ? 'true' : 'false'); if (!sesAcik) { if (calan) calan.pause(); CORE.konus = 0; } });
+    pan.querySelector('.ajan-kapat').addEventListener('click', function(){ kutu.classList.remove('ajan-acik'); pan.hidden = true; if (calan) calan.pause(); yaziId++; CORE.konus = 0; });
     CORE.ac = function(){
       if (kutu.classList.contains('ajan-acik')) return;
       if (CORE.tik) CORE.tik('goz');
